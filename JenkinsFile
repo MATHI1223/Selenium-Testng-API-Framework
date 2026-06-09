@@ -1,0 +1,44 @@
+pipeline{
+	
+	agent any
+	tools{
+		
+		maven 'Maven'
+		
+	}
+	
+	stages{
+		
+		stage('CLone Repository'){
+			
+			steps{
+				
+				git 'https://github.com/MATHI1223/Selenium-Testng-API-Framework.git'
+			}
+		}
+		
+		stage('Build Project'){
+			
+			steps{
+				
+				bat 'mvn clean compile'
+			}
+		}
+		
+		stage('Run Tests'){
+			
+			steps{
+				
+				bat 'mvn test'
+			}
+		}
+		
+		stage('Generate Reports'){
+			
+			steps{
+				
+				echo 'Extent Report Generated'
+			}
+		}
+	}
+}

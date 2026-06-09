@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Parallel Suite" parallel="tests" thread-count="3">
+
+<test name="Chrome Tests">
+
+<classes>
+<class name="test.AddToCartTest"/>
+
+</classes>
+</test>
+
+<test name="API test">
+
+<classes>
+
+<class name="api.ProductApiTest"/>
+</classes>
+
+</test>
+</suite>
